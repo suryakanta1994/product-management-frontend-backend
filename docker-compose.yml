@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: productmanagement
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
+  backend:
+    build:
+      context: ./backend
+    restart: on-failure
+    environment:
+      PORT: 3000
+      DBHOST: db
+      DBPORT: 5432
+      DBNAME: productmanagement
+      DBUSER: postgres
+      DBPASSWORD: postgres
+      JWTSECRET: supersecret
+      UPLOADPATH: /uploads
+      EXPORTPATH: /exports
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    volumes:
+      - ./backend/uploads:/uploads
+      - ./backend/exports:/exports
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: on-failure
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

@@ -1,0 +1,10 @@
+{
+  "name": "assignment-stack",
+  "private": true,
+  "scripts": {
+    "start": "powershell -ExecutionPolicy Bypass -File ./start-stack.ps1"
+  },
+  "dependencies": {
+    "@angular/cli": "^22.0.4"
+  }
+}

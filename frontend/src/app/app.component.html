@@ -1,0 +1,63 @@
+<div class="message-banner" *ngIf="message" [ngClass]="messageType">
+  <span>{{ message }}</span>
+  <button type="button" class="message-dismiss secondary" (click)="clearMessage()">Dismiss</button>
+</div>
+
+  <section class="auth-shell" *ngIf="!token || !user">
+
+  <h1>{{ title }}</h1>
+  <p>Login or register before managing categories and products.</p>
+
+  <div class="auth-tabs">
+    <button type="button" [class.active]="authMode === 'login'" (click)="authMode = 'login'">Login</button>
+    <button type="button" [class.active]="authMode === 'register'" (click)="authMode = 'register'">Register</button>
+  </div>
+
+  <form (ngSubmit)="authMode === 'login' ? login() : register()" class="auth-form">
+    <label>
+      Email
+      <input type="email" required [(ngModel)]="authEmail" name="authEmail" />
+    </label>
+
+    <label>
+      Password
+      <input type="password" required [(ngModel)]="authPassword" name="authPassword" />
+    </label>
+
+    <label *ngIf="authMode === 'register'">
+      Name
+      <input type="text" [(ngModel)]="authName" name="authName" />
+    </label>
+
+    <button type="submit">{{ authMode === 'login' ? 'Login' : 'Register' }}</button>
+  </form>
+</section>
+
+<main class="app-shell" *ngIf="token && user">
+  <section class="toolbar">
+    <div>
+      <h1>{{ title }}</h1>
+      <p>Manage categories, products, bulk uploads, and exports.</p>
+    </div>
+    <div class="toolbar-actions">
+      <div class="user-info">
+        <span>{{ user?.name || user?.email }}</span>
+        <button type="button" class="secondary" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </section>
+
+
+  <nav class="page-tabs">
+    <a routerLink="/categories" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Categories</a>
+    <span class="page-tab-spacer">&nbsp;</span>
+    <a routerLink="/products/add" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Add Product</a>
+    <span class="page-tab-spacer">&nbsp;</span>
+    <a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Product List</a>
+  </nav>
+
+  <section class="content">
+
+    <router-outlet></router-outlet>
+  </section>
+</main>
